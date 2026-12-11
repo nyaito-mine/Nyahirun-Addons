@@ -23,10 +23,12 @@ object NyahirunAddons : ClientModInitializer {
     @JvmStatic val DELTA: DeltaTracker = DeltaTracker()
     @JvmStatic val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
 
+    @JvmStatic val DEBUGPREFIX: String = "§e[Ny Debug]§r"
+
     @JvmStatic val partialTicks: Float get() = client.deltaTracker.getGameTimeDeltaPartialTick(true)
 
     override fun onInitializeClient() {
-        FeatureConfig.bindSharedSections(FeatureConfig.register(stellaConfig))
+        FeatureConfig.bindSharedSections()
         addonConfig.load()
     }
 }

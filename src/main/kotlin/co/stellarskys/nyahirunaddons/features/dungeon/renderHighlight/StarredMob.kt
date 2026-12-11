@@ -13,7 +13,11 @@ import co.stellarskys.stella.api.zenith.world
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.boss.wither.WitherBoss
 import net.minecraft.world.entity.decoration.ArmorStand
+//? if < 26.3 {
 import net.minecraft.world.entity.monster.EnderMan
+//? } else {
+/*import net.minecraft.world.entity.monster.Enderman as EnderMan
+*///? }
 import net.minecraft.world.entity.player.Player
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 

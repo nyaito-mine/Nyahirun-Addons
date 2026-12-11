@@ -6,6 +6,10 @@ import co.stellarskys.stella.api.zenith.Aperture
 import co.stellarskys.stella.api.zenith.Zenith
 import net.minecraft.client.gui.GuiGraphicsExtractor
 
+//? if >= 26.2 {
+import co.stellarskys.stella.api.zenith.setScreen
+//? }
+
 class Screen(
     title: String,
 ) : Aperture("NyGUI") {

@@ -3,10 +3,12 @@ package co.stellarskys.nyahirunaddons.features
 import co.stellarskys.nyahirunaddons.config.gui.Screen
 import co.stellarskys.stella.api.config.core.Config
 import co.stellarskys.stella.api.config.core.ConfigSubcategory
+import co.stellarskys.stella.utils.config as stellaConfig
 import java.awt.Color
+import kotlin.Boolean
 
 object FeatureConfig {
-    internal lateinit var sharedSections: Sections
+    internal val sharedSections: Sections by lazy { register(stellaConfig) }
     internal lateinit var addonSections: Sections
 
     data class Sections(
@@ -36,7 +38,6 @@ object FeatureConfig {
             ToggleDef(name = "CommandKeys"),
             ToggleDef(id = "EnableCooldown", name = "[CK] EnableCD", default = true, show = { settings -> settings["NonCategory.CommandKeys"] as Boolean }),
             ToggleDef(id = "CooldownMessage", name = "[CK] CDMessage", show = { settings -> settings["NonCategory.CommandKeys"] as Boolean }),
-            ToggleDef(name = "EfficientDB")
             )
         ),
         SubcategoryDef(id = "DisableUse", name = "Disable Use", category = "-NA General-", features = listOf(
@@ -73,7 +74,19 @@ object FeatureConfig {
             ColorPickerDef(id = "HighlightCantJoin", name = "Cant Join", default = Color(255, 0, 0, 180), show = { settings -> settings["PartyFinder.Info"] as Int >= 2 }),
             )
         ),
-        SubcategoryDef(id = "AutoRefill", name = "Auto Refill", category = "-NA Dungeon-"),
+        SubcategoryDef(id = "AutoRefill", name = "Auto Refill", category = "-NA Dungeon-", features = listOf(
+            ToggleDef(name = "Ender Pearl"),
+            ToggleDef(name = "Superboom TNT"),
+            ToggleDef(name = "Spirit Leap"),
+            ToggleDef(name = "Inflatable Jerry"),
+            ToggleDef(name = "Decoy")
+            )
+        ),
+        //val enderPearlConfig by config.property<Boolean>("autoRefillEnderPearl")
+    //val superboomTNTConfig by config.property<Boolean>("autoRefillSuperboomTNT")
+    //val spiritLeapConfig by config.property<Boolean>("autoRefillSpiritLeap")
+    //val inflatableJerryConfig by config.property<Boolean>("autoRefillInflatableJerry")
+    //val decoyConfig by config.property<Boolean>("autoRefillDecoy")
         SubcategoryDef(id = "RenderHighlight", name = "Render Highlight", category = "-NA Dungeon-", features = listOf(
             ToggleDef(name = "Secret Item"),
             ColorPickerDef(id = "SecretItemColor", name = "[SI] Color", default = Color(0, 255, 0, 255), show = { settings -> settings["RenderHighlight.SecretItem"] as Boolean }),
@@ -139,8 +152,8 @@ object FeatureConfig {
         )
     }
 
-    fun bindSharedSections(sections: Sections) {
-        sharedSections = sections
+    fun bindSharedSections() {
+        sharedSections
         syncAddonToShared()
     }
 
@@ -150,7 +163,6 @@ object FeatureConfig {
     }
 
     fun syncAddonToShared() {
-        if (!this::sharedSections.isInitialized) return
         if (!this::addonSections.isInitialized) return
 
         copySectionValues(addonSections, sharedSections)
@@ -336,7 +348,6 @@ object NonCategory {
     val CommandKeys get() = category.boolean("NonCategory.CommandKeys")
     val EnabledCooldown get() = category.boolean("NonCategory.EnableCooldown")
     val CooldownMessage get() = category.boolean("NonCategory.CooldownMessage")
-    val EfficientDB get() = category.boolean("NonCategory.EfficientDB")
 }
 
 object DisableUse {
@@ -376,6 +387,16 @@ object PartyFinder {
     val Info get() = category.int("PartyFinder.Info")
     val HighlightCanJoin get() = category.color("PartyFinder.HighlightCanJoin")
     val HighlightCantJoin get() = category.color("PartyFinder.HighlightCantJoin")
+}
+
+object AutoRefill {
+    private val category get() = FeatureConfig.sharedSections.autoRefill
+
+    val EnderPearl get() = category.boolean("AutoRefill.EnderPearl")
+    val SuperboomTNT get() = category.boolean("AutoRefill.SuperboomTNT")
+    val SpiritLeap get() = category.boolean("AutoRefill.SpiritLeap")
+    val InflatableJerry get() = category.boolean("AutoRefill.InflatableJerry")
+    val Decoy get() = category.boolean("AutoRefill.Decoy")
 }
 
 object RenderHighlight {

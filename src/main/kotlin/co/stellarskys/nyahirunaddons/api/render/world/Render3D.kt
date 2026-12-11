@@ -1,9 +1,9 @@
 package co.stellarskys.nyahirunaddons.api.render.world
 
 import co.stellarskys.nyahirunaddons.NyahirunAddons.partialTicks
+import co.stellarskys.stella.api.zenith.Zenith.cam
 import co.stellarskys.stella.api.zenith.Zenith.player
 import com.mojang.blaze3d.vertex.VertexConsumer
-import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
@@ -34,10 +34,7 @@ object Render3D {
        ========================= */
 
     fun getCameraPos(): Vec3 {
-        return Minecraft.getInstance()
-            .gameRenderer
-            .mainCamera
-            .position()
+        return cam.position()
     }
 
     /* =========================
@@ -52,9 +49,6 @@ object Render3D {
         withOffset: Boolean
     ) {
         val layer: RenderType = ApiRenderLayers.LINES_DEPTH
-        val buffer = ctx.consumers.getBuffer(layer)
-        val posMatrix: Matrix4f = ctx.matrixStack.last().pose()
-
         val endPos = if (withOffset) end.add(getCameraPos().reverse()) else end
 
         val x1 = start.x.toFloat()
@@ -71,15 +65,17 @@ object Render3D {
             z2 - z1
         ).normalize()
 
-        buffer.addVertex(posMatrix, x1, y1, z1)
-            .setColor(r, g, b, a)
-            .setNormal(normal.x(), normal.y(), normal.z())
-            .setLineWidth(3.0f)
+        ctx.submit(layer) { posMatrix, buffer ->
+            buffer.addVertex(posMatrix, x1, y1, z1)
+                .setColor(r, g, b, a)
+                .setNormal(normal.x(), normal.y(), normal.z())
+                .setLineWidth(3.0f)
 
-        buffer.addVertex(posMatrix, x2, y2, z2)
-            .setColor(r, g, b, a)
-            .setNormal(normal.x(), normal.y(), normal.z())
-            .setLineWidth(3.0f)
+            buffer.addVertex(posMatrix, x2, y2, z2)
+                .setColor(r, g, b, a)
+                .setNormal(normal.x(), normal.y(), normal.z())
+                .setLineWidth(3.0f)
+        }
     }
 
     /* =========================
@@ -94,9 +90,6 @@ object Render3D {
         depthtest: Boolean
     ) {
         val layer = if (depthtest) ApiRenderLayers.LINES_DEPTH else ApiRenderLayers.LINES
-        val buffer = ctx.consumers.getBuffer(layer)
-        val posMatrix = ctx.matrixStack.last().pose()
-
         val x1 = start.x.toFloat()
         val y1 = start.y.toFloat()
         val z1 = start.z.toFloat()
@@ -116,15 +109,17 @@ object Render3D {
             z2 - z1
         ).normalize()
 
-        buffer.addVertex(posMatrix, x1, y1, z1)
-            .setColor(red, green, blue, alpha)
-            .setNormal(normal.x(), normal.y(), normal.z())
-            .setLineWidth(3.0f)
+        ctx.submit(layer) { posMatrix, buffer ->
+            buffer.addVertex(posMatrix, x1, y1, z1)
+                .setColor(red, green, blue, alpha)
+                .setNormal(normal.x(), normal.y(), normal.z())
+                .setLineWidth(3.0f)
 
-        buffer.addVertex(posMatrix, x2, y2, z2)
-            .setColor(red, green, blue, alpha)
-            .setNormal(normal.x(), normal.y(), normal.z())
-            .setLineWidth(3.0f)
+            buffer.addVertex(posMatrix, x2, y2, z2)
+                .setColor(red, green, blue, alpha)
+                .setNormal(normal.x(), normal.y(), normal.z())
+                .setLineWidth(3.0f)
+        }
     }
 
     /* =========================
@@ -138,18 +133,18 @@ object Render3D {
         depthtest: Boolean
     ) {
         val fillLayer = if (depthtest) ApiRenderLayers.FILLED_DEPTH else ApiRenderLayers.FILLED
-        val buf = ctx.consumers.getBuffer(fillLayer)
-        val mat = ctx.matrixStack.last().pose()
 
         val red = color.red / 255f
         val green = color.green / 255f
         val blue = color.blue / 255f
         val alpha = color.alpha / 255f
 
-        vertex(buf, mat, a, red, green, blue, alpha)
-        vertex(buf, mat, b, red, green, blue, alpha)
-        vertex(buf, mat, c, red, green, blue, alpha)
-        vertex(buf, mat, d, red, green, blue, alpha)
+        ctx.submit(fillLayer) { mat, buf ->
+            vertex(buf, mat, a, red, green, blue, alpha)
+            vertex(buf, mat, b, red, green, blue, alpha)
+            vertex(buf, mat, c, red, green, blue, alpha)
+            vertex(buf, mat, d, red, green, blue, alpha)
+        }
     }
 
     fun drawBox(

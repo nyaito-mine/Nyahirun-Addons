@@ -32,7 +32,15 @@ dependencies {
     implementation("fabric-api".mc(mc))
     implementation(libs.fabric.loader)
     implementation(libs.fabric.language.kotlin)
-    implementation("stella".mc(mc))
+    implementation("stella".mc(mc)) {
+        exclude(group = "tech.thatgravyboat", module = "skyblock-api")
+    }
+
+    implementation("tech.thatgravyboat:skyblock-api:4.2.43") {
+        capabilities {
+            requireCapability("tech.thatgravyboat:skyblock-api-$mc")
+        }
+    }
 }
 
 ksp {

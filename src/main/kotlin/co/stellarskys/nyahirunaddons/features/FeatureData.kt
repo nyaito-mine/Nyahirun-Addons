@@ -67,7 +67,7 @@ data class KeyBindDef(
     override val id: String? = null,
     val name: String,
     val description: String = "",
-    val default: Int = Zenith.Keys.NONE,
+    val default: Int = Zenith.Keys.ESCAPE,
     val show: ((Config) -> Boolean)? = null
 ) : FeatureDef
 

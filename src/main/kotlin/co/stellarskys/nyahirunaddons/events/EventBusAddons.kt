@@ -25,6 +25,10 @@ import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Items
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 
+//? if >= 26.2 {
+import co.stellarskys.stella.api.zenith.screen
+//? }
+
 @Module
 object EventBusAddons {
     init {
@@ -75,7 +79,7 @@ object EventBusAddons {
             event.result
         }
 
-        LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register { context ->
+        LevelRenderEvents.COLLECT_SUBMITS.register { context ->
             EventBus.post(RenderEvent.Draw(RenderContext.fromContext(context)))
         }
 
@@ -94,7 +98,6 @@ object EventBusAddons {
 
         EventBus.on<ChatEvent.Receive> { event ->
             val msg = event.message.stripped
-            if (msg.contains(ReadOnly.dungeonStartTrigger)) floor?.let { EventBus.post(DungeonEvent.Start(it)) }
             if (msg.contains(ReadOnly.P1StartTrigger)) EventBus.post(BossEvent.PhaseEvent(1, "Start"))
             if (msg.contains(ReadOnly.P1EnragedTrigger)) EventBus.post(BossEvent.PhaseEvent(1, "Enraged"))
             if (msg.contains(ReadOnly.P1EndTrigger)) EventBus.post(BossEvent.PhaseEvent(1, "End"))

@@ -22,25 +22,22 @@ object GuiUtils {
         "F6" to Keys.F6, "F7" to Keys.F7, "F8" to Keys.F8, "F9" to Keys.F9, "F10" to Keys.F10,
         "F11" to Keys.F11, "F12" to Keys.F12,
 
-        "Escape" to Keys.ESCAPE, "Enter" to Keys.ENTER, "Tab" to Keys.TAB, "BackSpace" to Keys.BACKSPACE, "Insert" to Keys.INSERT,
-        "Delete" to Keys.DELETE, "Right" to Keys.RIGHT, "Left" to Keys.LEFT, "Down" to Keys.DOWN, "Up" to Keys.UP,
-        "PageUp" to Keys.PAGE_UP, "PageDown" to Keys.PAGE_DOWN, "Home" to Keys.HOME, "End" to Keys.END, "CapsLock" to Keys.CAPS_LOCK,
-        "ScrollLock" to Keys.SCROLL_LOCK, "NumLock" to Keys.NUM_LOCK, "PrintScreen" to Keys.PRINT_SCREEN, "Pause" to Keys.PAUSE,
+        "Enter" to Keys.ENTER, "Tab" to Keys.TAB, "BackSpace" to Keys.BACKSPACE, "Insert" to Keys.INSERT, "Delete" to Keys.DELETE,
+        "Right" to Keys.RIGHT, "Left" to Keys.LEFT, "Down" to Keys.DOWN, "Up" to Keys.UP, "PageUp" to Keys.PAGE_UP,
+        "PageDown" to Keys.PAGE_DOWN, "Home" to Keys.HOME, "End" to Keys.END, "CapsLock" to Keys.CAPS_LOCK, "ScrollLock" to Keys.SCROLL_LOCK,
+        "NumLock" to Keys.NUM_LOCK, "PrintScreen" to Keys.PRINT_SCREEN, "Pause" to Keys.PAUSE,
 
         "KP0" to Keys.KP_0, "KP1" to Keys.KP_1, "KP2" to Keys.KP_2, "KP3" to Keys.KP_3, "KP4" to Keys.KP_4,
         "KP5" to Keys.KP_5, "KP6" to Keys.KP_6, "KP7" to Keys.KP_7, "KP8" to Keys.KP_8, "KP9" to Keys.KP_9,
-        "KPDecimal" to Keys.KP_DECIMAL, "KPDivide" to Keys.KP_DIVIDE, "KPMultiply" to Keys.KP_MULTIPLY,
-        "KPSubtract" to Keys.KP_SUBTRACT, "KPAdd" to Keys.KP_ADD,
-        "KPEnter" to Keys.KP_ENTER, "KPEqual" to Keys.KP_EQUAL,
+        "KPMultiply" to Keys.KP_MULTIPLY, "KPAdd" to Keys.KP_ADD, "KPEnter" to Keys.KP_ENTER, "KPEqual" to Keys.KP_EQUAL,
 
-        "LShift" to Keys.L_SHIFT, "LControl" to Keys.L_CONTROL, "LAlt" to Keys.L_ALT, "LSuper" to Keys.L_SUPER,
-        "RShift" to Keys.R_SHIFT, "RControl" to Keys.R_CONTROL, "RAlt" to Keys.R_ALT, "RSuper" to Keys.R_SUPER,
-        "Menu" to Keys.MENU,
+        "LShift" to Keys.L_SHIFT, "LControl" to Keys.L_CONTROL, "LAlt" to Keys.L_ALT,
+        "RShift" to Keys.R_SHIFT, "RControl" to Keys.R_CONTROL, "RAlt" to Keys.R_ALT,
 
         "Space" to Keys.SPACE, "Apostrophe" to Keys.APOSTROPHE, "Comma" to Keys.COMMA, "Minus" to Keys.MINUS, "Period" to Keys.PERIOD,
         "Slash" to Keys.SLASH, "Semicolon" to Keys.SEMICOLON, "Equal" to Keys.EQUAL, "LBracket" to Keys.L_BRACKET, "BackSlash" to Keys.BACKSLASH,
-        "RBracket" to Keys.R_BRACKET, "GraveAccent" to Keys.GRAVE_ACCENT, "World1" to Keys.WORLD_1, "World2" to Keys.WORLD_2,
+        "RBracket" to Keys.R_BRACKET, "GraveAccent" to Keys.GRAVE_ACCENT,
 
-        "None" to Keys.NONE
+        "None" to Keys.ESCAPE
     )
 }

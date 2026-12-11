@@ -5,8 +5,8 @@ import co.stellarskys.stella.api.horizon.mc.ParentElement
 import co.stellarskys.stella.api.zenith.client
 import co.stellarskys.stella.events.EventBus
 import co.stellarskys.stella.events.core.TickEvent
+import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import org.lwjgl.glfw.GLFW
 import java.awt.Color
 import kotlin.math.abs
 
@@ -99,21 +99,32 @@ object MoreRender2D : ParentElement() {
         caretMap[key] = normalized.length
     }
 
+    fun releaseFocus() = setFocus(null)
+
+    private fun setFocus(key: InputKey?) {
+        focusedInput = key
+        focused = key != null
+        val manager = client.textInputManager()
+        //? if >= 26.3 {
+        /*if (key != null) manager.startTextInput(this) else manager.stopTextInput(this)
+        *///?} else {
+        if (key != null) manager.startTextInput() else manager.stopTextInput()
+        //?}
+    }
+
     private fun processInteraction(currentKey: InputKey, valueType: String, interaction: TextInputInteraction) {
-        if (interaction.mouseButton == 0 && interaction.mouseClickX != null && interaction.mouseClickY != null) {
+        if (interaction.mouseButton == InputConstants.MOUSE_BUTTON_LEFT && interaction.mouseClickX != null && interaction.mouseClickY != null) {
             val clickedInside = interaction.mouseClickX in currentKey.x until (currentKey.x + currentKey.width) &&
                 interaction.mouseClickY in currentKey.y until (currentKey.y + currentKey.height)
             if (clickedInside) {
-                focused = true
-                focusedInput = currentKey
+                setFocus(currentKey)
                 val text = textMap[currentKey].orEmpty()
                 val currentCaret = caretMap[currentKey]?.coerceIn(0, text.length) ?: text.length
                 val renderState = buildTextRenderState(currentKey, text, currentCaret)
                 val visibleCaret = findCaretIndex(renderState.visibleText, interaction.mouseClickX, renderState.textStartX)
                 caretMap[currentKey] = (renderState.visibleStart + visibleCaret).coerceIn(0, text.length)
             } else if (focusedInput == currentKey && !interaction.keepFocus) {
-                focused = false
-                focusedInput = null
+                setFocus(null)
             }
         }
 
@@ -134,29 +145,29 @@ object MoreRender2D : ParentElement() {
         val caret = caretMap[focused]?.coerceIn(0, current.length) ?: current.length
 
         when (keyCode) {
-            GLFW.GLFW_KEY_BACKSPACE -> {
+            InputConstants.KEY_BACKSPACE -> {
                 if (caret > 0) {
                     textMap[focused] = current.removeRange(caret - 1, caret)
                     caretMap[focused] = caret - 1
                 }
             }
 
-            GLFW.GLFW_KEY_LEFT -> {
+            InputConstants.KEY_LEFT -> {
                 caretMap[focused] = (caret - 1).coerceAtLeast(0)
             }
 
-            GLFW.GLFW_KEY_RIGHT -> {
+            InputConstants.KEY_RIGHT -> {
                 caretMap[focused] = (caret + 1).coerceAtMost(current.length)
             }
 
-            GLFW.GLFW_KEY_V -> {
-                if ((modifiers and GLFW.GLFW_MOD_CONTROL) != 0) {
+            InputConstants.KEY_V -> {
+                if ((modifiers and InputConstants.MOD_CONTROL) != 0) {
                     pasteFromClipboard(focused, valueType)
                 }
             }
 
-            GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER, GLFW.GLFW_KEY_ESCAPE -> {
-                focusedInput = null
+            InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER, InputConstants.KEY_ESCAPE -> {
+                setFocus(null)
             }
         }
     }

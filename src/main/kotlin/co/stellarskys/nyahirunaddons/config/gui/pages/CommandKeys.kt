@@ -11,10 +11,15 @@ import co.stellarskys.stella.api.handlers.Signal.fakeMessage
 import co.stellarskys.stella.api.horizon.animation.AnimType
 import co.stellarskys.stella.api.zenith.client
 import co.stellarskys.stella.utils.Utils
+import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import tech.thatgravyboat.skyblockapi.utils.extentions.translated
 import java.util.UUID
 import kotlin.collections.contains
+
+//? if >= 26.2 {
+import co.stellarskys.stella.api.zenith.setScreen
+//? }
 
 class CommandKeys : Page("CommandKeys") {
     fun pageUpdate() {
@@ -265,7 +270,7 @@ class CommandKeys : Page("CommandKeys") {
     }
 
     override fun keyPressed(keyCode: Int, modifiers: Int): Boolean {
-        textInputInteraction = MoreRender2D.TextInputInteraction(keyCode = keyCode, modifiers = modifiers)
+        textInputInteraction = textInputInteraction.copy(keyCode = keyCode, modifiers = modifiers)
         if (focusKeyBind) {
             unsavedCommandKeyBind = GuiUtils.keyMap.entries.firstOrNull { it.value == keyCode }?.key
             lastPressedKey = keyCode
@@ -275,12 +280,13 @@ class CommandKeys : Page("CommandKeys") {
     }
 
     override fun charTyped(char: Char): Boolean {
-        textInputInteraction = MoreRender2D.TextInputInteraction(typedChar = char)
+        textInputInteraction = textInputInteraction.copy(typedChar = char)
         return super.charTyped(char)
     }
 
     override fun screenClose() {
-        if (lastPressedKey == 256) {
+        MoreRender2D.releaseFocus()
+        if (lastPressedKey == InputConstants.KEY_ESCAPE) {
             lastPressedKey = null
             return
         }

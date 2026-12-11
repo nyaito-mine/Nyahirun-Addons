@@ -11,6 +11,10 @@ import co.stellarskys.stella.events.core.KeyEvent
 import co.stellarskys.stella.events.core.TickEvent
 import co.stellarskys.stella.features.Feature
 
+//? if >= 26.2 {
+import co.stellarskys.stella.api.zenith.screen
+//? }
+
 @Module
 object CommandKeys : Feature("NonCategory.CommandKeys") {
     private val cooldownTicks = HashMap<String, Int>()

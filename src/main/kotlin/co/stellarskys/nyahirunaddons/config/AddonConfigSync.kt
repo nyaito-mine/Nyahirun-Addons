@@ -20,11 +20,13 @@ fun attachSync(addonConfig: Config, stellaConfig: Config, sections: FeatureConfi
     addonConfig.registerListener { key, value ->
         val binding = stellaBindings[key] ?: return@registerListener
         if (value != null) binding.value = value
+        stellaConfig.clearConfigUiCache()
     }
 
     stellaConfig.registerListener { key, value ->
         val binding = addonBindings[key] ?: return@registerListener
         if (value != null) binding.value = value
+        addonConfig.clearConfigUiCache()
     }
 }
 
